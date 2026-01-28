@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- LIST VIEW -->
+    <record id="view_courier_incident_tree" model="ir.ui.view">
+        <field name="name">courier.incident.tree</field>
+        <field name="model">courier.incident</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="state == 'followup'"
+                  decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="shipment_id"/>
+                <field name="incident_type"/>
+                <field name="incident_datetime"/>
+                <field name="severity"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_courier_incident_form" model="ir.ui.view">
+        <field name="name">courier.incident.form</field>
+        <field name="model">courier.incident</field>
+        <field name="arch" type="xml">
+            <form string="Log Insiden">
+                <header>
+                    <button name="action_mark_followup"
+                            string="Mulai Follow-up"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_resolve"
+                            string="Selesaikan"
+                            type="object"
+                            class="btn-success"
+                            invisible="state != 'followup'"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,followup,done"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="incident_datetime"/>
+                        </group>
+                        <group>
+                            <field name="incident_type"/>
+                            <field name="severity" widget="radio"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="customer_id"/>
+                            <field name="shipment_id"/>
+                        </group>
+                        <group>
+                            <field name="resolved_at"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Kronologi">
+                            <field name="description" nolabel="1"/>
+                        </page>
+                        <page string="Tindak Lanjut">
+                            <field name="followup_note" nolabel="1"/>
+                        </page>
+                    </notebook>
+
+                    <chatter/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_courier_incident" model="ir.actions.act_window">
+        <field name="name">Log Insiden</field>
+        <field name="res_model">courier.incident</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- MENU -->
+    <menuitem id="menu_courier_incident"
+              name="Log Insiden"
+              action="action_courier_incident"
+              sequence="10"/>
+
+</odoo>
